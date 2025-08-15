@@ -1,0 +1,73 @@
+
+{
+  "name": "submissions",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["resourceName", "category", "submitterName", "submitterEmail", "status", "createdAt"],
+        "properties": {
+          "resourceName": {
+            "bsonType": "string",
+            "description": "Submitted resource name"
+          },
+          "category": {
+            "bsonType": "string",
+            "enum": ["nonprofit", "support_services", "education", "healthcare", "housing", "employment", "food_assistance", "mental_health", "legal_aid", "community_programs"]
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Resource description"
+          },
+          "contact": {
+            "bsonType": "object",
+            "properties": {
+              "phone": {"bsonType": "string"},
+              "email": {"bsonType": "string"},
+              "website": {"bsonType": "string"},
+              "address": {"bsonType": "string"}
+            }
+          },
+          "submitterName": {
+            "bsonType": "string",
+            "description": "Name of person submitting"
+          },
+          "submitterEmail": {
+            "bsonType": "string",
+            "description": "Email of person submitting"
+          },
+          "submitterPhone": {
+            "bsonType": "string"
+          },
+          "additionalInfo": {
+            "bsonType": "string"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["pending", "approved", "rejected", "needs_review"]
+          },
+          "reviewNotes": {
+            "bsonType": "string"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the submission"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

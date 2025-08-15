@@ -1,0 +1,72 @@
+
+{
+  "name": "resources",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["name", "category", "description", "status", "createdAt"],
+        "properties": {
+          "name": {
+            "bsonType": "string",
+            "description": "Resource name"
+          },
+          "category": {
+            "bsonType": "string",
+            "enum": ["nonprofit", "support_services", "education", "healthcare", "housing", "employment", "food_assistance", "mental_health", "legal_aid", "community_programs"]
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Resource description"
+          },
+          "contact": {
+            "bsonType": "object",
+            "properties": {
+              "phone": {"bsonType": "string"},
+              "email": {"bsonType": "string"},
+              "website": {"bsonType": "string"},
+              "address": {"bsonType": "string"}
+            }
+          },
+          "hours": {
+            "bsonType": "string",
+            "description": "Operating hours"
+          },
+          "services": {
+            "bsonType": "array",
+            "items": {"bsonType": "string"}
+          },
+          "featured": {
+            "bsonType": "bool",
+            "description": "Whether resource is featured on homepage"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["active", "pending", "inactive"]
+          },
+          "tags": {
+            "bsonType": "array",
+            "items": {"bsonType": "string"}
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the resource"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

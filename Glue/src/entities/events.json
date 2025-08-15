@@ -1,0 +1,79 @@
+
+{
+  "name": "events",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["title", "eventDate", "category", "status", "createdAt"],
+        "properties": {
+          "title": {
+            "bsonType": "string",
+            "description": "Event title"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Event description"
+          },
+          "eventDate": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Event date and time"
+          },
+          "location": {
+            "bsonType": "string",
+            "description": "Event location"
+          },
+          "category": {
+            "bsonType": "string",
+            "enum": ["workshop", "community_meeting", "fundraiser", "social", "educational", "health", "volunteer"]
+          },
+          "organizer": {
+            "bsonType": "string",
+            "description": "Event organizer"
+          },
+          "contact": {
+            "bsonType": "object",
+            "properties": {
+              "phone": {"bsonType": "string"},
+              "email": {"bsonType": "string"},
+              "website": {"bsonType": "string"}
+            }
+          },
+          "capacity": {
+            "bsonType": "int",
+            "minimum": 1
+          },
+          "cost": {
+            "bsonType": "string",
+            "description": "Event cost or 'Free'"
+          },
+          "featured": {
+            "bsonType": "bool"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["upcoming", "ongoing", "completed", "cancelled"]
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the event"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
